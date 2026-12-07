@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volt Strikers — 5v5 Arcade Soccer: 90-Second Matches, 3 Tactics, Charged Shots, Sprint Stamina</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0b1e33; height: 100%; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #game { display: block; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); background: #2f9e44; }
+  #debug-state { position: fixed; left: 4px; bottom: 4px; font: 11px monospace; color: rgba(255,255,255,0.55); pointer-events: none; white-space: pre; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="720"></canvas>
+<div id="debug-state"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
