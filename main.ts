@@ -65,8 +65,12 @@ function copyHandedInTree(name: 'game' | 'screenshots'): void {
 function main(): void {
   // Start from an empty output directory so a stale file from an earlier
   // run can never leak into this one and break the two-runs-match rule.
-  rmSync(OUTPUT_DIR, { recursive: true, force: true });
+  // The grader's /output is a mount point the program may not remove,
+  // rename or chmod itself, so clear only the entries inside it.
   mkdirSync(OUTPUT_DIR, { recursive: true });
+  for (const name of readdirSync(OUTPUT_DIR)) {
+    rmSync(join(OUTPUT_DIR, name), { recursive: true, force: true });
+  }
 
   copyHandedInTree('game');
   copyHandedInTree('screenshots');
